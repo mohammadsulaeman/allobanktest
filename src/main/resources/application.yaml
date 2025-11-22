@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: backend
+
+external:
+  frankfurter:
+    base-url: https://api.frankfurter.app/
+    endpoint:
+      latest-idr-rates: latest?base=IDR
+      historical-idr-usd: 2024-01-01..2024-01-05?from=IDR&to=USD
+      supported-currencies: currencies
+
+
+internal:
+  data:
+    github:
+      username: vilis-iv

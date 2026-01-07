@@ -1,3 +1,86 @@
+## 🚀 How to Run the Application
+
+### Prerequisites
+- Java 11 or higher
+- Maven 3.6 or higher
+
+### Build and Run Steps
+
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd allo-backend-test
+   ```
+
+2. **Build the project:**
+   ```bash
+   mvn clean install
+   ```
+
+3. **Run the application:**
+   ```bash
+   mvn spring-boot:run
+   ```
+   
+   The application will start on `http://localhost:8080` (default port).
+
+4. **Run tests:**
+   ```bash
+   mvn test
+   ```
+
+## 📌 Personalization Note
+
+**GitHub Username:** `ajibramantio`
+
+**Spread Factor Calculation:**
+1. Convert to lowercase: `"ajibramantio"`
+2. Sum of ASCII values:
+   - 'a' = 97, 'j' = 106, 'i' = 105, 'b' = 98, 'r' = 114, 'a' = 97, 'm' = 109, 'a' = 97, 'n' = 110, 't' = 116, 'i' = 105, 'o' = 111
+   - **Sum = 1265**
+3. Spread Factor = (1265 % 1000) / 100000.0 = **0.00265**
+
+**Formula Application:**
+- For latest IDR rates, if USD rate from API = 0.000064
+- USD_BuySpread_IDR = (1 / 0.000064) × (1 + 0.00265)
+- USD_BuySpread_IDR = 15625 × 1.00265 = **15,666.40625**
+
+## 📡 API Endpoints
+
+### Available Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| **GET** | `/api/finance/data/latest_idr_rates` | Get latest exchange rates relative to IDR with USD_BuySpread_IDR calculation |
+| **GET** | `/api/finance/data/historical_idr_usd` | Get historical IDR to USD exchange rates (2024-01-01 to 2024-01-05) |
+| **GET** | `/api/finance/data/supported_currencies` | Get list of all supported currencies |
+
+### Endpoint Details
+
+**Base URL:** `http://localhost:8080`
+
+**Endpoint Pattern:** `GET /api/finance/data/{resourceType}`
+
+Where `{resourceType}` can be:
+- `latest_idr_rates`
+- `historical_idr_usd`
+- `supported_currencies`
+
+### Example Usage
+
+```bash
+# Get latest IDR rates
+curl http://localhost:8080/api/finance/data/latest_idr_rates
+
+# Get historical IDR-USD rates
+curl http://localhost:8080/api/finance/data/historical_idr_usd
+
+# Get supported currencies
+curl http://localhost:8080/api/finance/data/supported_currencies
+```
+
+---
+
 # Allo Bank Backend Developer Take-Home Test
 
 Thank you for applying to our team! This take-home test is designed to evaluate your practical skills in building **production-ready** Spring Boot applications within a finance domain, focusing on architectural patterns and complex data handling.
